@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการประกันรถยนต์</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-car"></i> ระบบจัดการประกันรถยนต์</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Form Section -->
+        <section class="form-section card">
+            <div class="card-header">
+                <h2 class="card-title">เพิ่มข้อมูลประกันรถยนต์</h2>
+                <div>
+                    <button type="button" class="btn btn-secondary" onclick="generateRandomData()">
+                        <i class="fas fa-random"></i> สร้างข้อมูลตัวอย่าง
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="clearForm()">
+                        <i class="fas fa-eraser"></i> ล้างฟอร์ม
+                    </button>
+                </div>
+            </div>
+            
+            <form id="formInsurance">
+                <!-- Personal Information -->
+                <h3>ข้อมูลส่วนตัว</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="custName">ชื่อลูกค้า <span class="text-danger">*</span></label>
+                            <input type="text" id="custName" required>
+                            <div id="custName-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="memberLevel">ระดับสมาชิก</label>
+                            <select id="memberLevel" onchange="toggleMemberCode()">
+                                <option value="ไม่เป็นสมาชิก">ไม่เป็นสมาชิก</option>
+                                <option value="Lv.6">Lv.6</option>
+                                <option value="Lv.5">Lv.5</option>
+                                <option value="Lv.4">Lv.4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col" id="memberCodeField" style="display: none;">
+                        <div class="form-group">
+                            <label for="memberCode">รหัสสมาชิก</label>
+                            <input type="text" id="memberCode">
+                            <div id="memberCode-error" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทร <span class="text-danger">*</span></label>
+                            <input type="text" id="phone" required>
+                            <div id="phone-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="address">ที่อยู่</label>
+                            <textarea id="address" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="docAddressType">ที่อยู่จัดส่งเอกสาร</label>
+                            <select id="docAddressType" onchange="toggleDocAddress()">
+                                <option value="ตามบัตรประชาชน">ตามบัตรประชาชน</option>
+                                <option value="ที่อยู่อื่น">ที่อยู่อื่น</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col" id="docAddressField" style="display: none;">
+                        <div class="form-group">
+                            <label for="docAddress">ที่อยู่จัดส่งเอกสาร</label>
+                            <textarea id="docAddress" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Information -->
+                <h3>ข้อมูลรถ</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="plate">ทะเบียนรถ <span class="text-danger">*</span></label>
+                            <input type="text" id="plate" required>
+                            <div id="plate-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="model">ยี่ห้อ/รุ่น <span class="text-danger">*</span></label>
+                            <input type="text" id="model" required>
+                            <div id="model-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="year">ปีรถ <span class="text-danger">*</span></label>
+                            <input type="text" id="year" required>
+                            <div id="year-error" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="vin">เลขตัวถัง (VIN)</label>
+                            <input type="text" id="vin">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="engineNo">เลขเครื่องยนต์</label>
+                            <input type="text" id="engineNo">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="cc">ซีซี</label>
+                            <input type="text" id="cc">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="seat">จำนวนที่นั่ง</label>
+                            <input type="text" id="seat">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="color">สีรถ</label>
+                            <input type="text" id="color">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="accessory">อุปกรณ์ตกแต่ง</label>
+                            <input type="text" id="accessory">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="useType">ลักษณะการใช้งาน</label>
+                            <select id="useType" onchange="toggleOtherUseType()">
+                                <option value="ใช้ส่วนบุคคล">ใช้ส่วนบุคคล</option>
+                                <option value="รับจ้าง">รับจ้าง</option>
+                                <option value="อื่นๆ">อื่นๆ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col" id="otherUseTypeField" style="display: none;">
+                        <div class="form-group">
+                            <label for="otherUseType">ระบุลักษณะการใช้งาน</label>
+                            <input type="text" id="otherUseType">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Insurance Information -->
+                <h3>ข้อมูลประกันภัย</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="insuranceType">ประเภทประกัน <span class="text-danger">*</span></label>
+                            <select id="insuranceType" onchange="togglePolicySub()" required>
+                                <option value="">เลือกประเภทประกัน</option>
+                                <option value="พรบ">พรบ.</option>
+                                <option value="สมัครใจ">สมัครใจ</option>
+                                <option value="พรบ+สมัครใจ">พรบ.+สมัครใจ</option>
+                            </select>
+                            <div id="insuranceType-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col" id="policySubField" style="display: none;">
+                        <div class="form-group">
+                            <label for="policySubType">ประเภทประกันภาคสมัครใจ</label>
+                            <select id="policySubType">
+                                <option value="">เลือกประเภทประกัน</option>
+                                <option value="ประกันชั้น 1">ประกันชั้น 1</option>
+                                <option value="ประกันชั้น 2+">ประกันชั้น 2+</option>
+                                <option value="ประกันชั้น 3+">ประกันชั้น 3+</option>
+                                <option value="ประกันชั้น 3">ประกันชั้น 3</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PRB Information -->
+                <h4>ข้อมูลประกัน พ.ร.บ.</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="companyPRB">บริษัทประกัน</label>
+                            <input type="text" id="companyPRB">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="premiumPRB">เบี้ยประกัน (บาท)</label>
+                            <input type="number" id="premiumPRB" step="0.01" min="0" oninput="calcTotal()">
+                            <div id="premiumPRB-error" class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="discountPRB">ส่วนลด (บาท)</label>
+                            <input type="number" id="discountPRB" step="0.01" min="0" oninput="calcTotal()">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="startPRB">วันเริ่มคุ้มครอง</label>
+                            <input type="date" id="startPRB">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="endPRB">วันหมดอายุ</label>
+                            <input type="date" id="endPRB">
+                            <div id="endPRB-error" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- VOL Information -->
+                <h4>ข้อมูลประกันภาคสมัครใจ</h4>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="companyVOL">บริษัทประกัน</label>
+                            <input type="text" id="companyVOL">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="coverageVOL">ทุนประกันภัย (บาท)</label>
+                            <input type="number" id="coverageVOL" step="0.01" min="0">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="premiumVOL">เบี้ยประกัน (บาท)</label>
+                            <input type="number" id="premiumVOL" step="0.01" min="0" oninput="calcTotal()">
+                            <div id="premiumVOL-error" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="discountVOL">ส่วนลด (บาท)</label>
+                            <input type="number" id="discountVOL" step="0.01" min="0" oninput="calcTotal()">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="startVOL">วันเริ่มคุ้มครอง</label>
+                            <input type="date" id="startVOL">
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="endVOL">วันหมดอายุ</label>
+                            <input type="date" id="endVOL">
+                            <div id="endVOL-error" class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Information -->
+                <h3>การชำระเงิน</h3>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="paymentType">วิธีการชำระเงิน</label>
+                            <select id="paymentType" onchange="togglePaymentPlan()">
+                                <option value="เต็มจำนวน">เต็มจำนวน</option>
+                                <option value="ผ่อนชำระ">ผ่อนชำระ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col" id="paymentMonthField" style="display: none;">
+                        <div class="form-group">
+                            <label for="paymentMonth">ระยะเวลาผ่อนชำระ</label>
+                            <select id="paymentMonth" onchange="togglePaymentOther()">
+                                <option value="3m">3 เดือน</option>
+                                <option value="6m">6 เดือน</option>
+                                <option value="10m">10 เดือน</option>
+                                <option value="other">อื่นๆ</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col" id="paymentOtherField" style="display: none;">
+                        <div class="form-group">
+                            <label for="paymentOther">ระบุระยะเวลา (เดือน)</label>
+                            <input type="text" id="paymentOther">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="totalPremium">ยอดรวมทั้งสิ้น (บาท)</label>
+                            <input type="text" id="totalPremium" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="button" class="btn btn-success" onclick="addRecord()">
+                        <i class="fas fa-save"></i> บันทึกข้อมูล
+                    </button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Data Section -->
+        <section class="data-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRecords">0</div>
+                    <div class="stat-label">จำนวนรายการทั้งหมด</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalAmount">0.00</div>
+                    <div class="stat-label">ยอดรวมทั้งหมด (บาท)</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">ข้อมูลประกันรถยนต์</h2>
+                    <div>
+                        <button type="button" class="btn btn-secondary" onclick="backupData()">
+                            <i class="fas fa-download"></i> สำรองข้อมูล
+                        </button>
+                        <button type="button" class="btn btn-info" onclick="document.getElementById('importFile').click()">
+                            <i class="fas fa-file-import"></i> นำเข้าข้อมูล
+                        </button>
+                        <input type="file" id="importFile" style="display: none;" accept=".json,.xlsx,.xls,.csv">
+                        <button type="button" class="btn btn-info" onclick="exportExcel()">
+                            <i class="fas fa-file-excel"></i> ส่งออก Excel
+                        </button>
+                        <button type="button" class="btn btn-info" onclick="exportCSV()">
+                            <i class="fas fa-file-csv"></i> ส่งออก CSV
+                        </button>
+                        <button type="button" class="btn btn-info" onclick="printTable()">
+                            <i class="fas fa-print"></i> พิมพ์
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="deleteSelectedRecords()">
+                            <i class="fas fa-trash"></i> ลบที่เลือก
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash-alt"></i> ลบทั้งหมด
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Advanced Search -->
+                <div class="advanced-search">
+                    <div class="advanced-search-title">ค้นหาขั้นสูง</div>
+                    <form id="advancedSearchForm" class="advanced-search-form">
+                        <div class="form-group">
+                            <label for="searchDateFrom">วันที่เริ่มต้น</label>
+                            <input type="date" id="searchDateFrom">
+                        </div>
+                        <div class="form-group">
+                            <label for="searchDateTo">วันที่สิ้นสุด</label>
+                            <input type="date" id="searchDateTo">
+                        </div>
+                        <div class="form-group">
+                            <label for="searchInsuranceType">ประเภทประกัน</label>
+                            <select id="searchInsuranceType">
+                                <option value="">ทั้งหมด</option>
+                                <option value="พรบ">พรบ.</option>
+                                <option value="สมัครใจ">สมัครใจ</option>
+                                <option value="พรบ+สมัครใจ">พรบ.+สมัครใจ</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <button type="submit" class="btn btn-primary">ค้นหา</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Search and Pagination -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาข้อมูล...">
+                    <button class="search-btn" onclick="appState.filterTable()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="records-per-page">
+                        <label for="recordsPerPage">แสดง:</label>
+                        <select id="recordsPerPage" onchange="appState.changeRecordsPerPage()">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Table -->
+                <div class="table-container">
+                    <table id="tableRecords">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll" onchange="appState.toggleSelectAll()">
+                                </th>
+                                <th data-sort="custName">ชื่อลูกค้า</th>
+                                <th data-sort="memberLevel">ระดับสมาชิก</th>
+                                <th data-sort="memberCode">รหัสสมาชิก</th>
+                                <th data-sort="phone">เบอร์โทร</th>
+                                <th data-sort="address">ที่อยู่</th>
+                                <th data-sort="plate">ทะเบียนรถ</th>
+                                <th data-sort="model">ยี่ห้อ/รุ่น</th>
+                                <th data-sort="year">ปีรถ</th>
+                                <th data-sort="insuranceType">ประเภทประกัน</th>
+                                <th data-sort="totalAmount">ยอดรวม (บาท)</th>
+                                <th data-sort="recordDate">วันที่บันทึก</th>
+                                <th>การจัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination-info">
+                    แสดง <span id="showingStart">0</span> ถึง <span id="showingEnd">0</span> จาก <span id="totalRows">0</span> รายการ
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be rendered here -->
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">รายละเอียดข้อมูลประกันรถยนต์</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalBody">
+                <!-- Detail content will be rendered here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alert Container -->
+    <div id="alertContainer" class="alert-container"></div>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
